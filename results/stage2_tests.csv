@@ -1,0 +1,6 @@
+cities,GA Shapiro p,mean SA - GA,SA shorter (runs),GA shorter (runs),Wilcoxon p,significant
+10,-,0.0,0,0,1.0000,False
+20,<0.0001,-6.13,18,0,<0.0001,True
+30,0.0038,-20.88,28,1,<0.0001,True
+40,0.0660,-32.37,27,3,<0.0001,True
+50,0.1031,-23.52,26,4,<0.0001,True

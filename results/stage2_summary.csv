@@ -1,0 +1,11 @@
+cities,algorithm,best,mean,std,worst,runtime_s
+10,Genetic algorithm,290.31,290.31,0.0,290.31,0.31
+10,Simulated annealing,290.31,290.31,0.0,290.31,0.56
+20,Genetic algorithm,386.43,392.56,18.39,449.79,0.4
+20,Simulated annealing,386.43,386.43,0.0,386.43,0.69
+30,Genetic algorithm,451.77,475.52,19.05,509.75,0.5
+30,Simulated annealing,451.77,454.64,6.09,484.31,0.81
+40,Genetic algorithm,490.26,524.3,24.5,570.72,0.61
+40,Simulated annealing,489.73,491.92,2.6,502.19,0.91
+50,Genetic algorithm,575.33,602.01,19.65,645.88,0.69
+50,Simulated annealing,559.86,578.49,9.66,603.77,0.99
