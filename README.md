@@ -1,27 +1,96 @@
 # TSP_Search_Optimisation
-Travel Salesman Problem project for the module : AI for Search and Optimisation 
 
-## Project Overview
-This project investigates the Travelling Salesman Problem (TSP), an optimisation problem in which the goal is to find a short route that visits each city exactly once and returns to the starting city.
+Travelling Salesman Problem project for the module AI for Search and Optimisation (UWE Bristol).
 
-The objective is to develop, test and compare AI-based search and optimisation algorithms for solving the problem.
+## Project overview
 
-## Project Objectives
-* Understand the TSP problem representation and objective function.
-* Investigate the single-solution search algorithms permitted by the assessment brief.
-* Select and justify a suitable single-solution search algorithm.
-* Implement a Genetic Algorithm for population-based optimisation.
-* Evaluate solution quality, runtime, convergence and robustness.
-* Compare performance across instances containing 10, 20, 30, 40 and 50 cities.
-* Conduct reproducible experiments using independent runs and recorded random seeds.
-* Analyse the results and document the limitations of the approaches.
+The Travelling Salesman Problem (TSP) asks for the shortest route that visits every city exactly once and returns to the starting city. This project solves the TSP for 10, 20, 30, 40, and 50 cities from `cities.csv` and compares single-solution search with a genetic algorithm.
 
-## Algorithm Selection
+- Stage 1: hill climbing (simple, steepest ascent, stochastic, random restart, iterated local search), simulated annealing and tabu search were implemented, tuned, and compared. Simulated annealing was selected.
+- Stage 2: a steady-state genetic algorithm was implemented with permutation operators (PMX, OX, swap and inversion mutation, tournament selection) and compared with simulated annealing.
 
-The initial stage focuses on exploring the single-solution search algorithms covered in the module:
-* Hill Climber variants
-* Simulated Annealing
-* Tabu Search
-The aim is to understand how these approaches work and compare their suitability for the TSP before deciding which one to implement.
+## Problem formulation
 
-The second stage will focus on implementing a Genetic Algorithm for population-based optimisation and evaluating its performance against the selected single-solution search algorithm.
+- Representation: a route is a permutation of city names, with City_1 always first.
+- Objective: minimise the total Euclidean length of the closed route.
+- Constraint: every city is visited exactly once; any permutation respects this, so no repair is needed.
+
+## Experimental protocol
+
+- 30 independent runs per algorithm and problem size, with seeds 0 to 29.
+- Same stopping rule for every algorithm: 30,000 route evaluations, counted by a shared `Evaluator`.
+- Paired design: run k starts from the same route for every algorithm.
+- Tuning on separate seeds (100 to 104) on 50 cities.
+- Python `random` and NumPy are both seeded, so distances are reproducible (runtimes depend on the computer).
+- Statistics: Shapiro-Wilk, Friedman and Wilcoxon signed-rank tests (Bonferroni correction).
+
+## Main results
+
+Mean +/- standard deviation of the route length over 30 runs:
+
+| Cities | Hill climbing | Tabu search | Simulated annealing | Genetic algorithm |
+|---|---|---|---|---|
+| 10 | 290.3 +/- 0.0 | 290.3 +/- 0.0 | 290.3 +/- 0.0 | 290.3 +/- 0.0 |
+| 20 | 393.1 +/- 20.3 | 386.4 +/- 0.0 | 386.4 +/- 0.0 | 392.6 +/- 18.4 |
+| 30 | 479.1 +/- 19.2 | 462.4 +/- 15.8 | 454.6 +/- 6.1 | 475.5 +/- 19.0 |
+| 40 | 523.8 +/- 25.3 | 499.8 +/- 15.8 | 491.9 +/- 2.6 | 524.3 +/- 24.5 |
+| 50 | 602.9 +/- 20.6 | 577.2 +/- 9.7 | 578.5 +/- 9.7 | 602.0 +/- 19.7 |
+
+- Simulated annealing is significantly better than the genetic algorithm for 20 cities (p < 0.0001).
+- Shortest route found on 50 cities: 559.86 (simulated annealing).
+- Recommendation: simulated annealing (geometric cooling, T0 = 10, alpha = 0.9999, inversion move).
+
+## Repository structure
+
+    TSP_Search_Optimisation/
+    |-- TSP.ipynb            full notebook: Stage 1, Stage 2, results
+    |-- cities.csv           city coordinates (50 cities)
+    |-- src/                 algorithm functions as a Python module
+    |-- tests/               unit tests (pytest)
+    |-- results/             run results (CSV) and best_routes.txt
+    |-- figures/             figures saved by the notebook
+    |-- requirements.txt
+    |-- README.md
+
+## Setup
+
+Python 3.10 or later.
+
+    git clone https://github.com/O-umayma/TSP_Search_Optimisation.git
+    cd TSP_Search_Optimisation
+    pip install -r requirements.txt
+
+`requirements.txt`:
+
+    numpy
+    pandas
+    matplotlib
+    scipy
+    jupyter
+    pytest
+
+## Usage
+
+1. Open the notebook: `jupyter notebook TSP.ipynb`
+2. Keep `cities.csv` in the same folder as the notebook.
+3. Run all cells (Kernel, Restart and Run All).
+
+Outputs:
+
+- The shortest distance for each problem size is printed to the console (sections 8.6 and 12.5).
+- The best route of each size is written to `results/best_routes.txt`.
+- All run results are saved as CSV files in `results/` and all figures in `figures/`.
+
+To run the tests:
+
+    pytest tests/
+
+## Use of generative AI
+
+ChatGPT and Claude were used to help to fix errors, organise and refine the notebook. All code was run and checked by the author, and all results come from the author's own runs.
+
+Python, NumPy, pandas, SciPy and Matplotlib are open-source with permissive licences. The data and module worksheets were provided by the professor.
+
+## Author
+
+Oumayma Chatibi, MSc Artificial Intelligence, UWE Bristol
