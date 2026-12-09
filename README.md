@@ -26,15 +26,15 @@ The Travelling Salesman Problem (TSP) asks for the shortest route that visits ev
 
 ## Main results
 
-Mean +/- standard deviation of the route length over 30 runs:
+Mean +/- standard deviation of the route length over 30 runs, and the best route found with the algorithms that reached it:
 
-| Cities | Hill climbing | Tabu search | Simulated annealing | Genetic algorithm |
-|---|---|---|---|---|
-| 10 | 290.3 +/- 0.0 | 290.3 +/- 0.0 | 290.3 +/- 0.0 | 290.3 +/- 0.0 |
-| 20 | 393.1 +/- 20.3 | 386.4 +/- 0.0 | 386.4 +/- 0.0 | 392.6 +/- 18.4 |
-| 30 | 479.1 +/- 19.2 | 462.4 +/- 15.8 | 454.6 +/- 6.1 | 475.5 +/- 19.0 |
-| 40 | 523.8 +/- 25.3 | 499.8 +/- 15.8 | 491.9 +/- 2.6 | 524.3 +/- 24.5 |
-| 50 | 602.9 +/- 20.6 | 577.2 +/- 9.7 | 578.5 +/- 9.7 | 602.0 +/- 19.7 |
+| Cities | Hill climbing | Tabu search | Simulated annealing | Genetic algorithm | Best found (reached by) |
+|---|---|---|---|---|---|
+| 10 | 290.3 +/- 0.0 | 290.3 +/- 0.0 | 290.3 +/- 0.0 | 290.3 +/- 0.0 | 290.31 (all) |
+| 20 | 393.1 +/- 20.3 | 386.4 +/- 0.0 | 386.4 +/- 0.0 | 392.6 +/- 18.4 | 386.43 (all) |
+| 30 | 479.1 +/- 19.2 | 462.4 +/- 15.8 | 454.6 +/- 6.1 | 475.5 +/- 19.0 | 451.77 (SA, TS, GA) |
+| 40 | 523.8 +/- 25.3 | 499.8 +/- 15.8 | 491.9 +/- 2.6 | 524.3 +/- 24.5 | 489.73 (SA, TS) |
+| 50 | 602.9 +/- 20.6 | 577.2 +/- 9.7 | 578.5 +/- 9.7 | 602.0 +/- 19.7 | 559.86 (SA) |
 
 - Simulated annealing is significantly better than the genetic algorithm from 20 cities (p < 0.0001).
 - Shortest route found on 50 cities: 559.86 (simulated annealing).
