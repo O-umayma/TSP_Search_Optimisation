@@ -36,7 +36,7 @@ Mean +/- standard deviation of the route length over 30 runs:
 | 40 | 523.8 +/- 25.3 | 499.8 +/- 15.8 | 491.9 +/- 2.6 | 524.3 +/- 24.5 |
 | 50 | 602.9 +/- 20.6 | 577.2 +/- 9.7 | 578.5 +/- 9.7 | 602.0 +/- 19.7 |
 
-- Simulated annealing is significantly better than the genetic algorithm for 20 cities (p < 0.0001).
+- Simulated annealing is significantly better than the genetic algorithm from 20 cities (p < 0.0001).
 - Shortest route found on 50 cities: 559.86 (simulated annealing).
 - Recommendation: simulated annealing (geometric cooling, T0 = 10, alpha = 0.9999, inversion move).
 
@@ -81,15 +81,23 @@ Outputs:
 - The best route of each size is written to `results/best_routes.txt`.
 - All run results are saved as CSV files in `results/` and all figures in `figures/`.
 
+To solve one problem size from the command line:
+
+    python src/tsp.py --cities 50 --algorithm sa --seed 0
+
+It prints the shortest distance and saves the best route to `results/best_route.txt`. Algorithms: `hc`, `sa`, `ts`, `ga`.
+
 To run the tests:
 
     pytest tests/
 
 ## Use of generative AI
 
-ChatGPT and Claude were used to help to fix errors, organise and refine the notebook. All code was run and checked by the author, and all results come from the author's own runs.
+ChatGPT and Claude were used to refine the code and fix errors. Claude also suggested methods to test (inversion, geometric cooling, tournament selection) and helped find supporting articles. All code was run and checked by the author, and all results come from the author's own runs, since AI output can be wrong.
 
-Python, NumPy, pandas, SciPy and Matplotlib are open-source with permissive licences. The data and module worksheets were provided by the professor.
+## Licences and data
+
+Python, NumPy, pandas, SciPy and Matplotlib are open-source with permissive licences that allow academic use. The data and module worksheets were provided by the module (UWE Bristol) for this assessment, and the data contain no personal information.
 
 ## Author
 
